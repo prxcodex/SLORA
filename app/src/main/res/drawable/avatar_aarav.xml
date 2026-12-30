@@ -4,20 +4,7 @@
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
-    <shape
-        android:shape="oval">
-        <solid android:color="#7C3AED" />
-    </shape>
-    <shape
-        android:shape="oval"
-        android:translateX="24"
-        android:translateY="24">
-        <solid android:color="#DDD6FE" />
-    </shape>
-    <shape
-        android:shape="oval"
-        android:translateX="20"
-        android:translateY="52">
-        <solid android:color="#DDD6FE" android:alpha="0.75" />
-    </shape>
+    <path android:fillColor="#7C3AED" android:pathData="M48,48m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0"/>
+    <path android:fillColor="#DDD6FE" android:pathData="M48,26m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0"/>
+    <path android:fillColor="#DDD6FE" android:pathData="M20,92c0,-18 12,-30 28,-30s28,12 28,30z"/>
 </vector>

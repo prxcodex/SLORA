@@ -3,11 +3,15 @@ package com.slora.assistant
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,8 +25,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val app = application as? SloraApp
         setContent {
-            if (app != null) {
-                SloraRoot(app)
+            MaterialTheme(colorScheme = darkColorScheme()) {
+                Surface {
+                    if (app != null) {
+                        SloraRoot(app)
+                    }
+                }
             }
         }
     }
@@ -66,7 +74,7 @@ fun TopBar(route: Route, onNavigate: (Route) -> Unit) {
         "Phone" to Route.PhoneControl,
         "Settings" to Route.Settings
     )
-    Row {
+    Row(modifier = androidx.compose.ui.Modifier.horizontalScroll(rememberScrollState())) {
         routes.forEach { (label, r) ->
             val selected = route == r
             Button(onClick = { onNavigate(r) }) {
