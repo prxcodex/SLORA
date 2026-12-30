@@ -9,23 +9,22 @@ import androidx.core.content.ContextCompat
 import com.slora.assistant.core.PendingAction
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 
 enum class AccessibilityStatus { DISABLED, ENABLED_NOT_CONNECTED, CONNECTED }
 
 object AutomationEngine {
-    private val _running: MutableStateFlow<String?> = MutableStateFlow(null)
-    val running: StateFlow<String?> = _running.asStateFlow()
+    private val runningFlow = MutableStateFlow<String?>(null)
+    val running: StateFlow<String?> = runningFlow
 
-    fun isBusy(): Boolean = _running.value != null
+    fun isBusy(): Boolean = runningFlow.value != null
 
     fun setRunning(label: String?) {
-        _running.value = label
+        runningFlow.value = label
     }
 
     fun start(context: Context, chatId: Long, messageId: Long, action: PendingAction): Boolean {
         if (isBusy()) return false
-        _running.value = action.title
+        runningFlow.value = action.title
         val intent = Intent(context, AutomationService::class.java).apply {
             action = AutomationService.ACTION_START
             putExtra(AutomationService.EXTRA_ACTION_JSON, action.toJson())
@@ -36,7 +35,7 @@ object AutomationEngine {
             ContextCompat.startForegroundService(context, intent)
             true
         } catch (_: Exception) {
-            _running.value = null
+            runningFlow.value = null
             false
         }
     }
@@ -48,7 +47,7 @@ object AutomationEngine {
         if (active != null) {
             active.requestStop("Stopped by you. No further actions were performed.")
         } else {
-            _running.value = null
+            runningFlow.value = null
         }
     }
 
