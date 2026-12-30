@@ -22,12 +22,12 @@ object AutomationEngine {
         runningFlow.tryEmit(label)
     }
 
-    fun start(context: Context, chatId: Long, messageId: Long, action: PendingAction): Boolean {
+    fun start(context: Context, chatId: Long, messageId: Long, pendingAction: PendingAction): Boolean {
         if (isBusy()) return false
-        setRunning(action.title)
+        setRunning(pendingAction.title)
         val intent = Intent(context, AutomationService::class.java).apply {
-            action = AutomationService.ACTION_START
-            putExtra(AutomationService.EXTRA_ACTION_JSON, action.toJson())
+            this.action = AutomationService.ACTION_START
+            putExtra(AutomationService.EXTRA_ACTION_JSON, pendingAction.toJson())
             putExtra(AutomationService.EXTRA_MESSAGE_ID, messageId)
             putExtra(AutomationService.EXTRA_CHAT_ID, chatId)
         }
