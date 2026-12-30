@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <shape
+        android:shape="oval">
+        <solid android:color="#7C3AED" />
+    </shape>
+    <shape
+        android:shape="oval"
+        android:translateX="24"
+        android:translateY="24">
+        <solid android:color="#DDD6FE" />
+    </shape>
+    <shape
+        android:shape="oval"
+        android:translateX="20"
+        android:translateY="52">
+        <solid android:color="#DDD6FE" android:alpha="0.75" />
+    </shape>
+</vector>

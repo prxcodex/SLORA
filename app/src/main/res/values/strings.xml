@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SLORA</string>
+    <string name="accessibility_service_label">SLORA Phone Control</string>
+    <string name="accessibility_service_description">Runs only a single task you explicitly approve inside SLORA. It never monitors the screen in the background, never reads passwords, OTPs or banking screens, and stops immediately after the approved step.</string>
+</resources>
