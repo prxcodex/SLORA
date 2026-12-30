@@ -208,8 +208,17 @@ class AutomationService : Service() {
         val label = step.param("label").orEmpty().ifBlank { "Settings" }
         if (!action.startsWith("android.settings.")) throw TaskFailure("That settings page isn't allowed.")
         val intent = Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (action == Settings.ACTION_APP_NOTIFICATION_SETTINGS) {
+            intent.putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        }
         if (intent.resolveActivity(packageManager) == null) {
-            throw TaskFailure("The $label settings page isn't available on this phone.")
+            // Fallback to the main settings screen if the specific page is unavailable.
+            val fallback = Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (fallback.resolveActivity(packageManager) == null) {
+                throw TaskFailure("The $label settings page isn't available on this phone.")
+            }
+            startActivity(fallback)
+            return "Opened Settings (the $label page wasn't available on this device)."
         }
         return try {
             startActivity(intent)

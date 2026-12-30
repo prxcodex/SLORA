@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 enum class AccessibilityStatus { DISABLED, ENABLED_NOT_CONNECTED, CONNECTED }
 
 object AutomationEngine {
-    private val _running = MutableStateFlow<String?>(null)
+    private val _running: MutableStateFlow<String?> = MutableStateFlow(null)
     val running: StateFlow<String?> = _running.asStateFlow()
 
     fun isBusy(): Boolean = _running.value != null

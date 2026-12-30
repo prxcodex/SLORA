@@ -183,7 +183,7 @@ class SloraDatabase(context: Context) : SQLiteOpenHelper(
 
     fun markReminderFired(id: Long) {
         val values = ContentValues().apply { put("fired", 1) }
-        writableDatabase.update("reminders", "id=?", arrayOf(id.toString()))
+        writableDatabase.update("reminders", values, "id=?", arrayOf(id.toString()))
     }
 
     fun getPendingReminders(after: Long = System.currentTimeMillis()): List<Reminder> {

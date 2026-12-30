@@ -47,7 +47,7 @@ class ActionPlanner(private val context: Context) {
         SettingSpec("battery", "Battery", Settings.ACTION_BATTERY_SAVER_SETTINGS),
         SettingSpec("data_usage", "Data usage", Settings.ACTION_DATA_USAGE_SETTINGS),
         SettingSpec("apps", "Apps", Settings.ACTION_APPLICATION_SETTINGS),
-        SettingSpec("notifications", "Notifications", Settings.ACTION_NOTIFICATION_SETTINGS),
+        SettingSpec("notifications", "Notifications", Settings.ACTION_APP_NOTIFICATION_SETTINGS),
         SettingSpec("date_time", "Date & time", Settings.ACTION_DATE_SETTINGS),
         SettingSpec("device_info", "Device info", Settings.ACTION_DEVICE_INFO_SETTINGS),
         SettingSpec("storage", "Storage", Settings.ACTION_INTERNAL_STORAGE_SETTINGS),
