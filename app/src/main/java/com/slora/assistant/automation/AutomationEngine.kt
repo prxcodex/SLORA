@@ -24,7 +24,7 @@ object AutomationEngine {
 
     fun start(context: Context, chatId: Long, messageId: Long, action: PendingAction): Boolean {
         if (isBusy()) return false
-        runningFlow.tryEmit(action.title)
+        setRunning(action.title)
         val intent = Intent(context, AutomationService::class.java).apply {
             action = AutomationService.ACTION_START
             putExtra(AutomationService.EXTRA_ACTION_JSON, action.toJson())
@@ -35,7 +35,7 @@ object AutomationEngine {
             ContextCompat.startForegroundService(context, intent)
             true
         } catch (_: Exception) {
-            runningFlow.tryEmit(null)
+            setRunning(null)
             false
         }
     }
@@ -47,7 +47,7 @@ object AutomationEngine {
         if (active != null) {
             active.requestStop("Stopped by you. No further actions were performed.")
         } else {
-            runningFlow.tryEmit(null)
+            setRunning(null)
         }
     }
 
